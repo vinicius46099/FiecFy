@@ -1,4 +1,4 @@
-# fiecfy ðŸŽµ — Front-end + Back-end
+# fiecfy — Front-end + Back-end
 
 Clone do Spotify. Estrutura unificada:
 
