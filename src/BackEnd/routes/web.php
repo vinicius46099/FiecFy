@@ -6,18 +6,15 @@ use App\Support\FaixaMusical;
  
 
  
- use App\Http\Controllers\MusicaController; // Importação do MusicaController
+ use App\Http\Controllers\MusicaController;
 
-// EXERCÍCIO 06: Rota para a listagem de músicas
 Route::get('/musicas', [MusicaController::class, 'index']);
-use App\Http\Controllers\AlbumController; // Importação do AlbumController
+use App\Http\Controllers\AlbumController;
 
-// EXERCÍCIO 03: Rota para listagem dos álbuns
 Route::get('/albuns', [AlbumController::class, 'index']);
 
-// EXERCÍCIO 05: Rota dinâmica para exibir um álbum por ID
 Route::get('/albuns/{id}', [AlbumController::class, 'show']);
-// Rotas dos Desafios
+
 Route::get('/', function () { return view('welcome'); });
 
 Route::get('/ex1', function () { return "Desafio 01: Classe Artista criada com sucesso!"; });
