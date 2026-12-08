@@ -1,0 +1,40 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client HTML - Spotify</title>
+</head>
+<body>
+
+    <button id="btnCarregar">Carregar Artistas</button>
+    
+    <!-- Lista onde os artistas serão inseridos -->
+    <ul id="listaArtistas"></ul>
+
+    <script>
+        document.getElementById('btnCarregar').addEventListener('click', () => {
+            fetch('http://localhost:8000/api/artistas')
+                .then(res => res.json())
+                .then(dados => {
+                    const lista = document.getElementById('listaArtistas');
+                    lista.innerHTML = ''; // Limpa a lista antes de adicionar novos itens
+
+                    // Percorre o array de artistas retornado pela API
+                    dados.forEach(artista => {
+                        const li = document.createElement('li');
+                        
+                        // Captura os dados (ajuste os nomes das colunas conforme o seu banco)
+                        const nome = artista.nome || artista.name || 'Sem nome';
+                        const genero = artista.genero || artista.genre || 'Gênero não informado';
+
+                        li.textContent = `${nome} - Gênero: ${genero}`;
+                        lista.appendChild(li);
+                    });
+                })
+                .catch(erro => console.error('Erro na requisição:', erro));
+        });
+    </script>
+
+</body>
+</html>
