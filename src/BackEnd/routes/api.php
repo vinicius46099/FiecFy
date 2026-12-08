@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\ArtistaController;
 use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\MusicaController;
@@ -12,13 +11,6 @@ use App\Http\Controllers\ProfileController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-    ->middleware('signed')
-    ->name('verification.verify');
-Route::post('/email/verification-notification', [AuthController::class, 'resendVerification'])
-    ->middleware('throttle:6,1');
-Route::post('/email/verify-code', [AuthController::class, 'verifyEmailCode'])
-    ->middleware('throttle:10,1');
 
 Route::get('/deezer/buscar', [DeezerController::class, 'search']);
 Route::get('/deezer/destaques', [DeezerController::class, 'featured']);
@@ -33,7 +25,7 @@ Route::get('/albuns/{id}', [AlbumController::class, 'show']);
 Route::get('/musicas', [MusicaController::class, 'index']);
 Route::get('/musicas/{id}', [MusicaController::class, 'show']);
 
-Route::middleware(['auth:sanctum', 'verified'])->group(function () {
+Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
