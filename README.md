@@ -1,4 +1,4 @@
-# fiecfy ðŸŽµ — Front-end + Back-end
+# fiecfy — Front-end + Back-end
 
 Clone do Spotify. Estrutura unificada:
 
@@ -14,7 +14,7 @@ fiecfy-completo/
 ```bash
 cd fiecfy/src/BackEnd
 composer install
-php artisan migrate --seed   # banco "fiecfy" no MySQL (config no .env)
+php artisan migrate --seed   # banco "fiecfy" no MySQL
 php artisan storage:link
 php artisan serve            # http://127.0.0.1:8000
 ```
